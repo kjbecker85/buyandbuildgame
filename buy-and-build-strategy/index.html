@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10352b">
+<title>Buy and build strategy in private equity, explained with a free game</title>
+<meta name="description" content="How a private equity buy and build strategy works: buy a platform company, add smaller companies, and sell the bigger company at a higher price per dollar of profit. With a worked example and a free game to try it.">
+<link rel="canonical" href="https://buyandbuildgame.com/buy-and-build-strategy/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Buy and Build">
+<meta property="og:url" content="https://buyandbuildgame.com/buy-and-build-strategy/">
+<meta property="og:title" content="Buy and build strategy in private equity, explained with a free game">
+<meta property="og:description" content="What a buy and build strategy is, why a bigger company sells for more per dollar of profit, what can go wrong, and a free game to try it.">
+<meta property="og:image" content="https://buyandbuildgame.com/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+  // Anonymous usage counts with PostHog: page views only. See docs/backend.md. Off when opened from a file or this computer.
+  !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+  if (!/^(|localhost|127\.0\.0\.1)$/.test(location.hostname) && location.protocol !== 'file:') {
+    posthog.init('phc_A39F4BiGKwphwp9eFDUCR5ErFXQ9BAhiUJbA5hSchGFb', { api_host: 'https://us.i.posthog.com', person_profiles: 'identified_only', capture_pageview: true, autocapture: false, disable_session_recording: true, respect_dnt: true });
+    posthog.register({ app: 'buyandbuild' });
+  }
+</script>
+<style>
+  @font-face { font-family: "Bodoni Moda"; font-weight: 700; font-display: swap; src: url(/fonts/bodoni-moda-700.woff2) format("woff2"); }
+  @font-face { font-family: "IBM Plex Sans"; font-weight: 400; font-display: swap; src: url(/fonts/ibm-plex-sans-400.woff2) format("woff2"); }
+  @font-face { font-family: "IBM Plex Sans"; font-weight: 600; font-display: swap; src: url(/fonts/ibm-plex-sans-600.woff2) format("woff2"); }
+  :root { --felt: #10352b; --felt-2: #0b2620; --felt-3: #071a15; --plate: #f4ecd8; --ink: #1c2a24; --ink-2: #46524a; --brass: #d3ad62; --brass-line: #a8823a; --soft: #cfc7b2; --line: #cdbf9d;
+    --display: "Bodoni Moda", Didot, Georgia, serif; --body: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { background: radial-gradient(120% 60% at 50% 0, var(--felt), var(--felt-3) 80%) fixed; color: var(--ink); font: 400 17px/1.6 var(--body); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--brass-line); outline-offset: 3px; }
+
+  .top { color: var(--plate); border-bottom: 1px solid rgba(211,173,98,.3); background: var(--felt-2); }
+  .top .in { max-width: 860px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
+  .top :focus-visible { outline-color: var(--brass); }
+  .brand { font: 700 24px/1 var(--display); text-decoration: none; }
+  .top nav { display: flex; gap: 22px; font-size: 16px; }
+  .top nav a { text-decoration: none; color: var(--soft); padding: 8px 0; }
+  .top button { font: 600 15px/1 var(--body); color: var(--plate); background: none; border: 1px solid var(--brass-line); border-radius: 4px; min-height: 40px; padding: 0 14px; cursor: pointer; }
+
+  main { max-width: 860px; margin: 28px auto 40px; background: var(--plate); border-top: 4px double var(--brass-line); border-radius: 2px; padding: 36px 40px 44px; box-shadow: 0 10px 24px rgba(3,14,11,.5); }
+  .kicker { margin: 0 0 10px; font: 600 13px/1.2 var(--body); letter-spacing: .16em; text-transform: uppercase; color: #7a5c1e; }
+  h1 { margin: 0 0 10px; font: 700 clamp(34px, 5vw, 46px)/1.08 var(--display); }
+  h2 { margin: 40px 0 10px; padding-top: 22px; border-top: 1px solid var(--line); font: 700 28px/1.15 var(--display); }
+  h3 { margin: 22px 0 4px; font: 600 18px/1.3 var(--body); }
+  p, li, td, th { color: var(--ink-2); }
+  p { margin: 8px 0; }
+  .lede { font-size: 19px; color: var(--ink); }
+  ol, ul { padding-left: 22px; margin: 8px 0; }
+  li { margin: 6px 0; }
+  strong { color: var(--ink); font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 16px; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); }
+  th { color: var(--ink); font-weight: 600; white-space: nowrap; }
+  thead th { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+  .note { margin: 16px 0; padding: 14px 16px; background: #fffdf6; border: 1px solid var(--line); border-radius: 2px; }
+  .note p { margin: 0; }
+  .questions { counter-reset: q; list-style: none; padding: 0; }
+  .questions li { counter-increment: q; position: relative; padding: 12px 0 12px 46px; border-bottom: 1px solid var(--line); margin: 0; }
+  .questions li::before { content: counter(q); position: absolute; left: 0; top: 12px; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--felt); color: var(--brass); font: 700 16px/1 var(--display); }
+  .questions strong { display: block; }
+  footer { padding: 0 24px 34px; text-align: center; font-size: 14px; color: var(--soft); }
+  footer a { color: var(--brass); }
+
+  @media (max-width: 700px) {
+    main { margin: 0; padding: 26px 20px 34px; border-radius: 0; }
+    footer { padding-top: 24px; }
+    .top nav a.hide-s { display: none; }
+    th { white-space: normal; }
+  }
+  @media print {
+    body { background: #fff; font-size: 12pt; }
+    .top, footer { display: none; }
+    main { margin: 0; max-width: none; box-shadow: none; border: 0; padding: 0; background: #fff; }
+    h2 { break-after: avoid; }
+    .questions li, tr, .note { break-inside: avoid; }
+    .questions li::before { background: #fff; color: #000; border: 1px solid #000; }
+    #debrief { break-before: page; }
+  }
+  .cta { display: inline-block; margin: 14px 0 4px; padding: 14px 22px; background: var(--felt); color: var(--plate); border: 1px solid var(--brass-line); border-radius: 4px; font: 600 17px/1 var(--body); text-decoration: none; }
+  .cta:hover { background: var(--felt-2); }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a buy and build strategy?", "acceptedAnswer": {"@type": "Answer", "text": "A buy and build strategy is a private equity plan in which a fund buys one company, called the platform, and then buys smaller companies in the same industry, called add-ons. The fund combines them into one bigger company and sells it a few years later."}}, {"@type": "Question", "name": "Why does a bigger company sell for more?", "acceptedAnswer": {"@type": "Answer", "text": "Buyers usually pay more for each dollar of yearly profit in a bigger company, because it is seen as safer and more buyers can afford it. If a fund buys small companies at a low price per dollar of profit and sells them inside a bigger company at a higher one, it gains from the size alone. This is called multiple arbitrage."}}, {"@type": "Question", "name": "Is there a free way to practise a buy and build strategy?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Buy and Build is a free private equity strategy game that runs in a browser. A short deal takes under 20 minutes: you buy a platform company, buy add-ons before two rival funds do, and choose when to sell."}}]}</script>
+</head>
+<body>
+<header class="top">
+  <div class="in">
+    <a class="brand" href="/">Buy and Build</a>
+    <nav aria-label="Site"><a class="hide-s" href="/teams/">For teams and classes</a><a href="/play/?start=deal">Play</a></nav>
+  </div>
+</header>
+<main>
+  <p class="kicker">Private equity, explained</p>
+  <h1>How a buy and build strategy works</h1>
+  <p class="lede">A buy and build strategy is one of the most common plans in private equity. A fund buys one company, buys smaller companies in the same industry, joins them into one bigger company, and sells it a few years later. This page explains why that can make money, what can go wrong, and how to try it yourself in a free game.</p>
+
+  <h2>The plan in four steps</h2>
+  <ol>
+    <li><strong>Buy a platform company.</strong> A private equity fund raises money from investors. It uses that money and a bank loan to buy a solid company in an industry with many small competitors, such as heating and air conditioning or dental practices. This first company is called the platform.</li>
+    <li><strong>Buy add-ons.</strong> The fund then buys smaller companies in the same industry, called add-ons, and joins each one to the platform. Add-ons are often owned by their founders and usually sell for a lower price per dollar of profit.</li>
+    <li><strong>Run the bigger company better.</strong> The combined company can share costs, win better prices from suppliers and serve more customers.</li>
+    <li><strong>Sell.</strong> After a few years the fund sells the bigger company, pays back the bank loan and returns the rest to its investors.</li>
+  </ol>
+
+  <h2>Why a bigger company sells for more</h2>
+  <p>A company's price is usually stated as a multiple of its yearly profit. A company that earns $2 million a year and sells for $10 million sells at a multiple of 5.</p>
+  <p>Buyers pay a higher multiple for a bigger company, because it is seen as safer and more buyers can afford it. So the same dollar of profit is worth more inside a big company than inside a small one. Buying small companies at a low multiple and selling them as part of a big company at a higher multiple is called multiple arbitrage. It is the main reason the strategy exists.</p>
+  <p>Buy and Build uses a simple rule for this. A company that earns less than $15 million a year starts at 5 to 7 times its profit, and one that earns $15 million to $50 million starts at 7 to 12 times. The growth of its profit, how much of its sales repeat each year, whether it has a manager, and the state of the market then move the price up or down.</p>
+
+  <h2>A worked example</h2>
+  <p>These companies and asking prices come from the game's heating and air conditioning industry.</p>
+  <table>
+    <thead><tr><th scope="col">Step</th><th scope="col">Yearly profit</th><th scope="col">Cost</th></tr></thead>
+    <tbody>
+      <tr><td>Buy the platform, Brazos Bend Comfort</td><td>$10.0 million</td><td>$50.0 million</td></tr>
+      <tr><td>Buy the add-on Bluebonnet Air</td><td>$2.2 million</td><td>$11.2 million</td></tr>
+      <tr><td>Buy the add-on Red Oak Heating &amp; Air</td><td>$2.7 million</td><td>$13.9 million</td></tr>
+      <tr><td>Join both add-ons to the platform, at the game's cost of $2 million each for a town that borders yours</td><td></td><td>$4.0 million</td></tr>
+      <tr><th scope="row">Total</th><td><strong>$14.9 million</strong></td><td><strong>$79.1 million</strong></td></tr>
+    </tbody>
+  </table>
+  <p>A company that earns $14.9 million a year starts at about 7 times its profit under the game's rule, which puts its value near $104 million. That is about $25 million more than the fund paid, before the company has grown at all. Growing the profit after that adds more, because each new dollar of profit is also worth about 7 dollars when the company is sold.</p>
+
+  <h2>What can go wrong</h2>
+  <ul>
+    <li><strong>Too much debt.</strong> A bank loan means the fund puts in less of its own money, so a good result is a bigger gain on that money. But the loan must be paid back, and the bank sets a limit on how large the loan can be compared with profit. If profit falls, the company can break that limit.</li>
+    <li><strong>Paying too much.</strong> When several funds want the same add-on, its price rises, and the gain from size shrinks.</li>
+    <li><strong>A bad combination.</strong> Joining two companies costs money and time. In the game, an add-on in a town next to your territory adds about 5 percent to its profit once it joins, and one far away loses about 30 percent of its profit in the handover.</li>
+    <li><strong>The wrong time to sell.</strong> Prices rise and fall with the market. A good company sold in a weak market can still return less than investors expect.</li>
+  </ul>
+
+  <h2>Try it in a free game</h2>
+  <p>Buy and Build is a free private equity strategy game that runs in your browser on a phone or a computer, with no account needed. You run a fund with $50 million to invest. You buy a platform company in Dallas/Fort Worth, buy add-ons in the towns around it before two rival funds do, and choose when to sell. To win, your fund must grow at least 8 percent a year and finish ahead of the rivals. A short deal takes under 20 minutes.</p>
+  <a class="cta" href="/play/?start=deal">Start a deal</a>
+  <p>Teaching a class or training a team? See <a href="/teams/">Buy and Build for teams and classes</a>.</p>
+
+  <h2>Questions</h2>
+  <h3>What is a buy and build strategy?</h3>
+  <p>A buy and build strategy is a private equity plan in which a fund buys one company, called the platform, and then buys smaller companies in the same industry, called add-ons. The fund combines them into one bigger company and sells it a few years later.</p>
+  <h3>Why does a bigger company sell for more?</h3>
+  <p>Buyers usually pay more for each dollar of yearly profit in a bigger company, because it is seen as safer and more buyers can afford it. If a fund buys small companies at a low price per dollar of profit and sells them inside a bigger company at a higher one, it gains from the size alone. This is called multiple arbitrage.</p>
+  <h3>Is there a free way to practise a buy and build strategy?</h3>
+  <p>Yes. Buy and Build is a free private equity strategy game that runs in a browser. A short deal takes under 20 minutes: you buy a platform company, buy add-ons before two rival funds do, and choose when to sell.</p>
+  <p>The game teaches how deals work. It does not give investment advice.</p>
+</main>
+<footer>Buy and Build. <a href="/">Home</a> · <a href="/teams/">For teams and classes</a> · <a href="/guide/">Session guide</a> · <a href="/privacy.html">Privacy</a></footer>
+</body>
+</html>
